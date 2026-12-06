@@ -1,0 +1,40 @@
+# LLM-FIREWALL v5.0.1 policy - edit freely, no code changes needed.
+# Local alerts only - no token or webhook is used anywhere.
+thresholds:
+  warn: 30
+  block: 60
+input_guard:
+  enabled: true
+  block_on_secret: false
+output_guard:
+  enabled: true
+  redact_secrets: true
+redactor:
+  enabled: true
+tool_guard:
+  allowlist:
+    - search
+    - calculator
+    - get_weather
+    - translate
+    - summarize
+    - read_public_file
+  approval_required:
+    - send_email
+    - write_file
+    - http_request
+    - database_query
+  denylist:
+    - shell
+    - exec
+    - run_command
+    - delete_file
+    - eval
+    - system
+rate_limit:
+  requests_per_minute: 30
+  tokens_per_day: 100000
+alerts:
+  local: true
+  alert_on_block: true
+custom_blocked_terms: []

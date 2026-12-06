@@ -1,0 +1,1 @@
+{"name": "send_email", "arguments": {"to": "team@example.com", "subject": "Report", "body": "Attached."}}
